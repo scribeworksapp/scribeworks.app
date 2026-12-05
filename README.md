@@ -2,7 +2,21 @@
 
 The landing page for **ScribeWorks**. The app itself lives in [`scribeworksapp/scribeworks`](https://github.com/scribeworksapp/scribeworks); the documentation lives in [`scribeworksapp/docs`](https://github.com/scribeworksapp/docs).
 
-[`site/`](site/) is the website: plain HTML, CSS and an SVG mark, with no build step. Today it is a holding page. How the page pitches is in [`AGENTS.md`](AGENTS.md); read it before changing any copy.
+[`site/`](site/) is the website: plain HTML and CSS with no build step. `index.html` is the landing page and `privacy.html` is the privacy policy at `scribeworks.app/privacy`. `site.js` only adds the copy buttons on the code boxes. The site sets no cookies and has no analytics. How the page pitches is in [`AGENTS.md`](AGENTS.md); read it before changing any copy.
+
+## Before it goes live
+
+- Put the numeric App Store id in the App Store badge link in `site/index.html` (search for `APP_STORE_ID`).
+- Check the docs links (`/start/quickstart/` and `/start/configuration/`) against the docs site.
+- Swap the drawn store badges for Apple's and Google's official badge artwork.
+
+## Pictures
+
+The pictures in `site/img` come from the design mockups in the app repo. To render them again you need `playwright-core`, a Chromium binary and `cwebp`:
+
+```sh
+CHROME=<path to chrome-headless-shell> node tools/shoot.mjs <path to scribeworks>/design
+```
 
 ## Run it locally
 
