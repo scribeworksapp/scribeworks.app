@@ -3,22 +3,159 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ScribeWorks</title>
-  <meta name="description" content="ScribeWorks is open source under the MIT licence. Run it on your own infrastructure.">
+  <title>ScribeWorks · Record anything, transcribed on your phone, kept on your server</title>
+  <meta name="description" content="ScribeWorks turns audio from your phone, a file or a Plaud recorder into text on the phone, and keeps both on a server you run. Open source, with summaries, speakers and search on the web.">
   <link rel="canonical" href="https://scribeworks.app/">
+  <meta name="theme-color" content="#faf7f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151210" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://scribeworks.app/">
+  <meta property="og:title" content="ScribeWorks · Record anything, transcribed on your phone, kept on your server">
+  <meta property="og:description" content="ScribeWorks turns audio from your phone, a file or a Plaud recorder into text on the phone, and keeps both on a server you run. Open source, with summaries, speakers and search on the web.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/site.css">
 </head>
 <body>
-  <main class="hold">
-    <img class="mark" src="/favicon.svg" alt="" width="56" height="56">
-    <h1>ScribeWorks</h1>
-    <p>Open source under the MIT licence. Run it on your own infrastructure.</p>
-    <p class="soon">The full page is coming soon.</p>
-    <nav>
-      <a href="https://docs.scribeworks.app/">Documentation</a>
-      <a href="https://github.com/scribeworksapp/scribeworks">GitHub</a>
-    </nav>
-  </main>
+<svg class="sprite" aria-hidden="true"><defs>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M10 13v4M14 12v5M12 11v7"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></symbol>
+<symbol id="i-bt" viewBox="0 0 24 24"><path d="m7 7 10 10-5 4V3l5 4L7 17"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 9.5a4 4 0 0 1-.5 8.5z"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2h8.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/></symbol>
+<symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.38 7.86 10.9.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+<symbol id="i-server" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="7" rx="2"/><rect x="3.5" y="13" width="17" height="7" rx="2"/><path d="M7.5 7.5h.01M7.5 16.5h.01M11 7.5h5M11 16.5h5"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</defs></svg><header class="hd"><div class="lw"><a href="/" aria-label="ScribeWorks home"><img class="lt" src="/lockup-light.svg" alt="ScribeWorks" width="150" height="26"><img class="dk" src="/lockup-dark.svg" alt="ScribeWorks" width="150" height="26"></a>
+  <nav><a class="wide" href="#how">How it works</a><a class="wide" href="#features">Features</a><a class="wide" href="#privacy">Privacy</a><a class="wide" href="#self-host">Self-host</a><a href="https://docs.scribeworks.app/">Docs</a><a class="gh" href="https://github.com/scribeworksapp/scribeworks" aria-label="ScribeWorks on GitHub"><svg class="i" aria-hidden="true"><use href="#i-gh"/></svg><span class="wide">GitHub</span></a></nav></div></header>
+<main>
+<section class="hero"><div class="lw">
+  <div class="copy">
+    <h1>Record anything. Transcribed on your phone, kept on your server.</h1>
+    <p class="sub">ScribeWorks takes audio from your phone's mic, any audio file, or a Plaud recorder. It turns the audio into text on the phone and uploads both to a server you run. Read the summary on the web, search the transcript, and click any line to hear it.</p>
+    <div class="cta"><a class="btn btn-p" href="https://docs.scribeworks.app/start/quickstart/">Run your own server</a><a class="btn btn-g" href="#get-the-app">Get the app</a></div>
+    <div class="fine"><span><svg class="i s" aria-hidden="true"><use href="#i-check"/></svg>Open source, MIT</span><span><svg class="i s" aria-hidden="true"><use href="#i-check"/></svg>iOS and Android</span><span><svg class="i s" aria-hidden="true"><use href="#i-check"/></svg>No ScribeWorks cloud</span></div>
+  </div>
+  <div class="hero-art"><picture><source srcset="/img/web-recording-dark.webp" media="(prefers-color-scheme: dark)"><img class="web" src="/img/web-recording-light.webp" width="2000" height="1158" alt="A recording on the web: the audio player above a transcript, with one line highlighted"></picture><picture><source srcset="/img/phone-recordings-dark.webp" media="(prefers-color-scheme: dark)"><img class="ph" src="/img/phone-recordings-light.webp" width="600" height="1254" alt="The phone app, listing recordings from a Plaud recorder and the phone mic"></picture></div>
+</div></section>
+
+<section class="sec" id="how"><div class="lw">
+  <div class="shd"><span class="kick">How it works</span><h2>From any source to a transcript you can search</h2>
+    <p>Every recording takes the same path, whatever it came from.</p></div>
+  <ol class="how">
+    <li class="stp"><span class="n">1</span><h3>Any source</h3><p>Record with the phone, import a file, share one in from another app, or copy from a Plaud recorder over Bluetooth.</p>
+      <div class="vis"><span class="chip"><svg class="i s" aria-hidden="true"><use href="#i-mic"/></svg>Phone mic</span><span class="chip"><svg class="i s" aria-hidden="true"><use href="#i-file"/></svg>File</span><span class="chip"><svg class="i s" aria-hidden="true"><use href="#i-bt"/></svg>Plaud</span></div></li>
+    <li class="stp"><span class="n">2</span><h3>Your phone</h3><p>Transcribes on the device with a speech model it downloads once. No cloud speech service. It works offline.</p>
+      <div class="vis"><span class="pill p-run">Transcribing 63%</span><div class="bar"><i style="width:63%"></i></div></div></li>
+    <li class="stp"><span class="n">3</span><h3>Your server</h3><p>The phone uploads the audio and the transcript to the ScribeWorks server you run. The server adds the summary and the speakers.</p>
+      <div class="vis"><span class="src"><svg class="i s" aria-hidden="true"><use href="#i-server"/></svg><span class="mono">scribe.example.com</span></span><span class="pill p-ok"><svg class="i s" aria-hidden="true"><use href="#i-check"/></svg>Synced</span></div></li>
+    <li class="stp"><span class="n">4</span><h3>The web</h3><p>Find any recording, read the transcript and play it back. Click a line to hear that moment.</p>
+      <div class="vis"><div class="tline"><span class="ts">01:47</span><span>How would you design the storage if you started again?</span></div></div></li>
+  </ol>
+</div></section>
+
+<section class="sec alt" id="features"><div class="lw">
+  <div class="shd"><span class="kick">Features</span><h2>What your server adds to a recording</h2>
+    <p>Each recording gets a summary, a clean transcript and speaker names. You can share it, ask an agent about it, or send it to your other tools.</p></div>
+  <div class="feats">
+    <article class="feat" id="summaries">
+      <div class="txt"><span class="kick">Summaries</span><h3>Get the decisions without reading the whole transcript</h3><p>An hour-long transcript takes a long time to read when you only need what was decided. Each recording gets a summary with key points, decisions and action items, and each one links to the moment it was said.</p><ul><li><svg class="i s" aria-hidden="true"><use href="#i-check"/></svg><span>Pick a template, or let ScribeWorks detect what kind of recording it is.</span></li><li><svg class="i s" aria-hidden="true"><use href="#i-check"/></svg><span>Edit a summary by hand, regenerate it, or go back to an earlier version.</span></li><li><svg class="i s" aria-hidden="true"><use href="#i-check"/></svg><span>Download the summary and the transcript as Markdown or plain text.</span></li></ul></div>
+      <div class="shot" style="--z:1.54;--x:10.8%;--y:32.7%;--a:16 / 10"><picture><source srcset="/img/summary-dark.webp" media="(prefers-color-scheme: dark)"><img src="/img/summary-light.webp" width="2000" height="1697" alt="A recording on the web with its summary, showing key points, decisions and action items with their owners" loading="lazy" decoding="async"></picture></div>
+    </article>
+    <article class="feat flip" id="clean-up">
+      <div class="txt"><span class="kick">Clean-up and vocabulary</span><h3>Transcripts that spell your names right</h3><p>Raw speech is full of ums, restarts and misheard names. A clean-up pass tidies the text and keeps every timestamp.</p><ul><li><svg class="i s" aria-hidden="true"><use href="#i-check"/></svg><span>Add your names and jargon to a vocabulary, for yourself or for the whole server. The phone listens for them and the server fixes the rest.</span></li><li><svg class="i s" aria-hidden="true"><use href="#i-check"/></svg><span>See every change, or switch back to the raw text.</span></li></ul></div>
+      <div class="shot" style="--z:1.54;--x:10.8%;--y:21.2%;--a:2 / 1"><picture><source srcset="/img/clean-up-dark.webp" media="(prefers-color-scheme: dark)"><img src="/img/clean-up-light.webp" width="2000" height="986" alt="A cleaned transcript with removed words struck through and vocabulary fixes marked" loading="lazy" decoding="async"></picture></div>
+    </article>
+    <article class="feat" id="speakers">
+      <div class="txt"><span class="kick">Speakers</span><h3>See who said what</h3><p>A transcript with no names can't tell you who agreed to do the work. The server works out who spoke when and shows each turn on the recording.</p><ul><li><svg class="i s" aria-hidden="true"><use href="#i-check"/></svg><span>Name a speaker once, and voice profiles suggest them in later recordings.</span></li><li><svg class="i s" aria-hidden="true"><use href="#i-check"/></svg><span>Merge two speakers, or move lines to the right person.</span></li><li><svg class="i s" aria-hidden="true"><use href="#i-check"/></svg><span>Names carry into the summary and its action items.</span></li></ul></div>
+      <div class="shot" style="--z:1.54;--x:10.8%;--y:24.6%;--a:16 / 10"><picture><source srcset="/img/speakers-dark.webp" media="(prefers-color-scheme: dark)"><img src="/img/speakers-light.webp" width="2000" height="1517" alt="A recording with four speakers, a timeline of who spoke when, and a suggested name for an unnamed speaker" loading="lazy" decoding="async"></picture></div>
+    </article>
+    <article class="feat flip" id="models">
+      <div class="txt"><span class="kick">Models</span><h3>Choose the model, and where it runs</h3><p>Summaries and clean-up need an LLM, and you may not want your text going to one you didn't pick. ScribeWorks uses the provider you add.</p><ul><li><svg class="i s" aria-hidden="true"><use href="#i-check"/></svg><span>Use OpenRouter, a server on your network such as Ollama or LM Studio, or any OpenAI-compatible URL.</span></li><li><svg class="i s" aria-hidden="true"><use href="#i-check"/></svg><span>Set a default model and a different one for each task.</span></li><li><svg class="i s" aria-hidden="true"><use href="#i-check"/></svg><span>Every provider is marked Local or Cloud, and each recording shows its tokens and cost.</span></li></ul></div>
+      <div class="shot" style="--z:1.67;--x:33.4%;--y:9.7%;--a:11 / 9"><picture><source srcset="/img/models-dark.webp" media="(prefers-color-scheme: dark)"><img src="/img/models-light.webp" width="2000" height="1172" alt="Adding a local model server, with the models found on it" loading="lazy" decoding="async"></picture></div>
+    </article>
+    <article class="feat" id="sharing">
+      <div class="txt"><span class="kick">Sign-in and sharing</span><h3>Share a recording with the people who need it</h3><p>A recording is often for more than the person who made it. Share one with people on your server, or by a link.</p><ul><li><svg class="i s" aria-hidden="true"><use href="#i-check"/></svg><span>Viewers read the transcript and play the audio. Only you can rename, share or delete it.</span></li><li><svg class="i s" aria-hidden="true"><use href="#i-check"/></svg><span>Admins invite people and set their roles.</span></li><li><svg class="i s" aria-hidden="true"><use href="#i-check"/></svg><span>Put the server behind your company's identity proxy and people are signed in already.</span></li></ul></div>
+      <div class="shot" style="--z:1.54;--x:27%;--y:6.2%;--a:6 / 5"><picture><source srcset="/img/share-dark.webp" media="(prefers-color-scheme: dark)"><img src="/img/share-light.webp" width="2000" height="1158" alt="The share dialog, with people who have access and the link settings" loading="lazy" decoding="async"></picture></div>
+    </article>
+    <article class="feat flip" id="agents">
+      <div class="txt"><span class="kick">Agents</span><h3>Ask your agent what was decided</h3><p>The answer you need is somewhere in last month's recordings. Connect Claude, Cursor, ChatGPT or any MCP client, and it can search and read them for you.</p><ul><li><svg class="i s" aria-hidden="true"><use href="#i-check"/></svg><span>You sign in and choose what the agent may do. There's no token to paste.</span></li><li><svg class="i s" aria-hidden="true"><use href="#i-check"/></svg><span>An agent sees only your recordings.</span></li><li><svg class="i s" aria-hidden="true"><use href="#i-check"/></svg><span>See what each agent did, and disconnect any of them.</span></li></ul></div>
+      <div class="shot" style="--z:1.41;--x:32.1%;--y:11.3%;--a:2.14 / 1"><picture><source srcset="/img/agents-dark.webp" media="(prefers-color-scheme: dark)"><img src="/img/agents-light.webp" width="2000" height="970" alt="Settings, Agents, with the MCP server address and the steps to connect an agent" loading="lazy" decoding="async"></picture></div>
+    </article>
+    <article class="feat" id="webhooks">
+      <div class="txt"><span class="kick">Webhooks</span><h3>Send transcripts to the tools you already use</h3><p>A transcript often needs to go somewhere else, such as a ticket, a wiki page or an automation. ScribeWorks calls your URL when a recording is uploaded or its transcript is ready.</p><ul><li><svg class="i s" aria-hidden="true"><use href="#i-check"/></svg><span>Every delivery is signed, and failed ones are retried.</span></li><li><svg class="i s" aria-hidden="true"><use href="#i-check"/></svg><span>The delivery log shows each attempt, and you can send any of them again.</span></li><li><svg class="i s" aria-hidden="true"><use href="#i-check"/></svg><span>Keep a single recording out of webhooks when you need to.</span></li></ul></div>
+      <div class="shot" style="--z:1.156;--x:7.8%;--y:11.8%;--a:2 / 1"><picture><source srcset="/img/webhooks-dark.webp" media="(prefers-color-scheme: dark)"><img src="/img/webhooks-light.webp" width="2000" height="1158" alt="A webhook's delivery log with delivered, retrying and failed deliveries" loading="lazy" decoding="async"></picture></div>
+    </article>
+  </div>
+</div></section>
+
+<section class="sec" id="privacy"><div class="lw two">
+  <div class="l"><span class="kick">Privacy</span><h2>Your audio goes to two places, your phone and your server</h2>
+    <p class="ptext">There is no ScribeWorks cloud. You don't make an account with us, and we never see your recordings. The code is open, so you can check.</p>
+    <a class="lnk more" href="/privacy">Read the privacy policy <svg class="i s" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+  <div class="plist">
+    <div><span class="ck"><svg class="i s" aria-hidden="true"><use href="#i-check"/></svg></span><b>Transcribed on your phone</b><span class="d">Speech-to-text runs on the device. Audio isn't sent to a transcription service.</span></div>
+    <div><span class="ck"><svg class="i s" aria-hidden="true"><use href="#i-check"/></svg></span><b>Stored on your server</b><span class="d">Recordings and transcripts live on the server you run, on your own disk.</span></div>
+    <div><span class="ck"><svg class="i s" aria-hidden="true"><use href="#i-check"/></svg></span><b>You pick the model</b><span class="d">Summaries and clean-up send transcript text to the model you choose. With a model on your network, the text stays there. With a cloud model, the text goes to that provider. Audio never goes to an LLM.</span></div>
+    <div><span class="ck"><svg class="i s" aria-hidden="true"><use href="#i-check"/></svg></span><b>No Plaud cloud</b><span class="d">After a one-time unlock, the app copies recordings straight from the Plaud over Bluetooth.</span></div>
+    <div><span class="ck"><svg class="i s" aria-hidden="true"><use href="#i-check"/></svg></span><b>You choose who gets in</b><span class="d">People sign in with Google or through your identity proxy, and an admin approves or invites each one.</span></div>
+  </div>
+</div></section>
+
+<section class="sec alt" id="self-host"><div class="lw two mid">
+  <div class="l"><span class="kick">Self-host</span><h2>Your server in one command</h2>
+    <p class="ptext">Save a compose file, add your Google sign-in details, and start it.</p>
+    <ul class="ticks">
+      <li><svg class="i s" aria-hidden="true"><use href="#i-check"/></svg><span>One container serves the web app and the API the phone talks to.</span></li>
+      <li><svg class="i s" aria-hidden="true"><use href="#i-check"/></svg><span>SQLite and the audio files sit on one Docker volume.</span></li>
+      <li><svg class="i s" aria-hidden="true"><use href="#i-check"/></svg><span>To update, pull the new image and start it again.</span></li>
+    </ul>
+    <a class="lnk more" href="https://docs.scribeworks.app/start/quickstart/">Read the install guide <svg class="i s" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+  <div class="r">
+    <div class="code"><div class="ch">compose.yml<button class="cp" type="button" aria-label="Copy the compose file" hidden><span aria-live="polite"></span><svg class="i s" aria-hidden="true"><use href="#i-copy"/></svg></button></div><pre><span class="k">services</span>:
+  <span class="k">scribeworks</span>:
+    <span class="k">image</span>: <span class="s">ghcr.io/scribeworksapp/scribeworks:latest</span>
+    <span class="k">ports</span>: [<span class="s">"8080:8080"</span>]
+    <span class="k">env_file</span>: <span class="s">.env</span>
+    <span class="k">volumes</span>: [<span class="s">"scribeworks-data:/data"</span>]
+<span class="k">volumes</span>:
+  <span class="k">scribeworks-data</span>: {}</pre></div>
+    <div class="code"><div class="ch"><span class="tdots"><i></i><i></i><i></i></span>Terminal<button class="cp" type="button" aria-label="Copy the command" hidden><span aria-live="polite"></span><svg class="i s" aria-hidden="true"><use href="#i-copy"/></svg></button></div><pre><span class="p">$ </span>docker compose up -d
+<span class="o"> ✔ Container scribeworks-1  Started</span></pre></div>
+  </div>
+</div></section>
+
+<section class="sec" id="sources"><div class="lw">
+  <div class="shd"><span class="kick">Sources</span><h2>Not tied to one recorder</h2>
+    <p>Audio comes in through sources. Each one feeds the same pipeline, so adding a recorder later doesn't change anything else.</p></div>
+  <div class="srcs">
+    <div class="srcc"><span class="si"><svg class="i l" aria-hidden="true"><use href="#i-mic"/></svg></span><h3>Phone microphone</h3><p>Record in the app. A level meter shows it can hear you, and it transcribes when you stop.</p><picture><source srcset="/img/phone-record-dark.webp" media="(prefers-color-scheme: dark)"><img class="ph" src="/img/phone-record-light.webp" width="600" height="1254" alt="Recording with the phone mic, with a level meter and a timer" loading="lazy" decoding="async"></picture></div>
+    <div class="srcc"><span class="si"><svg class="i l" aria-hidden="true"><use href="#i-share"/></svg></span><h3>Audio files</h3><p>Import a file, or use "Share to ScribeWorks" from WhatsApp, Voice Memos, a podcast app or anywhere else.</p><picture><source srcset="/img/phone-share-in-dark.webp" media="(prefers-color-scheme: dark)"><img class="ph" src="/img/phone-share-in-light.webp" width="600" height="1254" alt="An audio file shared into ScribeWorks from another app" loading="lazy" decoding="async"></picture></div>
+    <div class="srcc"><span class="si"><svg class="i l" aria-hidden="true"><use href="#i-bt"/></svg></span><h3>Plaud recorder</h3><p>Copies new recordings over Bluetooth in the background while the recorder is nearby. No Plaud account or cloud. Works with the NOTE and the NOTE Pro.</p><picture><source srcset="/img/phone-plaud-dark.webp" media="(prefers-color-scheme: dark)"><img class="ph" src="/img/phone-plaud-light.webp" width="600" height="1254" alt="Connecting a Plaud recorder in the app" loading="lazy" decoding="async"></picture></div>
+  </div>
+  <div class="laterrow"><span class="pill p-dev">Later</span><span class="lc"><svg class="i s" aria-hidden="true"><use href="#i-bt"/></svg>Other voice recorders</span><span class="lc"><svg class="i s" aria-hidden="true"><use href="#i-folder"/></svg>A watched folder</span><span class="lc"><svg class="i s" aria-hidden="true"><use href="#i-cloud"/></svg>Cloud accounts</span></div>
+</div></section>
+
+<section class="sec alt" id="get-the-app"><div class="lw getapp">
+  <span class="kick">Phone app</span><h2>Get the app</h2>
+  <p class="ptext">Free on iOS and Android. Type your server's address, sign in, and start recording.</p>
+  <!-- Launch day: put the numeric App Store id in the first link. The Play link uses the app's package name. -->
+  <div class="badges"><a class="sbadge" href="https://apps.apple.com/app/idAPP_STORE_ID"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 6.9 1.2 9.2.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.7zM14.1 5.8c.6-.8 1.1-1.8 1-2.8-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2-.5 2.7-1.3z"/></svg><span><small>Download on the</small><b>App Store</b></span></a><a class="sbadge" href="https://play.google.com/store/apps/details?id=app.scribeworks.mobile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 2.6 13.7 12l-9.5 9.4c-.4-.2-.7-.7-.7-1.2V3.8c0-.5.3-1 .7-1.2zm10.6 10.5 2.4 2.4-11 6.3 8.6-8.7zm3.6-3.5 2.6 1.5c.8.5.8 1.3 0 1.8l-2.6 1.5-2.6-2.4 2.6-2.4zM6.2 2.2l11 6.3-2.4 2.4-8.6-8.7z"/></svg><span><small>Get it on</small><b>Google Play</b></span></a></div>
+  <p class="small">Your server's Recordings page also has a QR code that opens the app with the address filled in.</p>
+</div></section>
+</main>
+<footer class="ft"><div class="lw">
+  <div class="cols">
+    <div class="b"><img class="lt" src="/lockup-light.svg" alt="ScribeWorks" width="150" height="26"><img class="dk" src="/lockup-dark.svg" alt="ScribeWorks" width="150" height="26"><span>Record anything. Transcribed on your phone, kept on your server.</span></div>
+    <div><h4>Product</h4><div class="lk"><a href="#how">How it works</a><a href="#features">Features</a><a href="#privacy">Privacy</a><a href="#sources">Sources</a><a href="#get-the-app">Get the app</a></div></div>
+    <div><h4>Docs</h4><div class="lk"><a href="https://docs.scribeworks.app/start/quickstart/">Install with Docker</a><a href="https://docs.scribeworks.app/start/configuration/">Configuration</a><a href="https://docs.scribeworks.app/">All docs</a></div></div>
+    <div><h4>Project</h4><div class="lk"><a href="https://github.com/scribeworksapp/scribeworks">GitHub</a><a href="https://github.com/scribeworksapp/scribeworks/releases">Releases</a><a href="/privacy">Privacy policy</a></div></div>
+  </div>
+  <div class="legal"><span>Open source under the MIT licence.</span><span>Plaud is a trademark of its owner. ScribeWorks isn't affiliated with Plaud.</span></div>
+</div></footer>
+<script src="/site.js" defer></script>
 </body>
 </html>
