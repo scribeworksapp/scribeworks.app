@@ -1,0 +1,27 @@
+# scribeworks.app
+
+The landing page for **ScribeWorks**. The app itself lives in [`scribeworksapp/scribeworks`](https://github.com/scribeworksapp/scribeworks); the documentation lives in [`scribeworksapp/docs`](https://github.com/scribeworksapp/docs).
+
+[`site/`](site/) is the website: plain HTML, CSS and an SVG mark, with no build step. Today it is a holding page. How the page pitches is in [`AGENTS.md`](AGENTS.md); read it before changing any copy.
+
+## Run it locally
+
+Open `site/index.html` in a browser, or serve the folder:
+
+```sh
+npx serve site
+```
+
+## Deploy
+
+Merging to `main` publishes the site. [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) uploads `site/` to the Cloudflare Pages project `scribeworks`, which serves `scribeworks.app` and `www.scribeworks.app`. It runs when something under `site/` or the workflow changes, and you can start it by hand from the Actions tab.
+
+The workflow needs two secrets, set on the repository or on the `scribeworksapp` organisation: `CLOUDFLARE_API_TOKEN`, a token with **Account → Cloudflare Pages: Edit**, and `CLOUDFLARE_ACCOUNT_ID`. Until both exist, the deploy step is skipped with a notice rather than failing.
+
+Every pull request that touches `site/` gets a preview. [`.github/workflows/preview.yml`](.github/workflows/preview.yml) publishes `site/` to the same Pages project on the branch `pr-<number>` and keeps one comment on the pull request with the link. Pull requests from forks get no secrets, so they get the artifact only.
+
+To deploy by hand with the same token in your environment:
+
+```sh
+npx wrangler pages deploy site --project-name scribeworks --branch main
+```
