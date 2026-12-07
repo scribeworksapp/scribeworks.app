@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ScribeWorks · Record anything, transcribed on your phone, stored on your server</title>
-  <meta name="description" content="ScribeWorks turns audio from your phone, a file or a Plaud recorder into text on the phone, and stores both on a server you run. Open source, with summaries, speakers and search on the web.">
+  <meta name="description" content="ScribeWorks turns audio from your phone, a file or a Bluetooth voice recorder into text on the phone, and stores both on a server you run. Open source, with summaries, speakers and search on the web.">
   <link rel="canonical" href="https://scribeworks.app/">
   <meta name="theme-color" content="#faf7f2" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#151210" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://scribeworks.app/">
   <meta property="og:title" content="ScribeWorks · Record anything, transcribed on your phone, stored on your server">
-  <meta property="og:description" content="ScribeWorks turns audio from your phone, a file or a Plaud recorder into text on the phone, and stores both on a server you run. Open source, with summaries, speakers and search on the web.">
+  <meta property="og:description" content="ScribeWorks turns audio from your phone, a file or a Bluetooth voice recorder into text on the phone, and stores both on a server you run. Open source, with summaries, speakers and search on the web.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/site.css">
@@ -28,6 +28,11 @@
 <symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.38 7.86 10.9.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></symbol>
 <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
 <symbol id="i-server" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="7" rx="2"/><rect x="3.5" y="13" width="17" height="7" rx="2"/><path d="M7.5 7.5h.01M7.5 16.5h.01M11 7.5h5M11 16.5h5"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+<symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M7 4h10v17l-5-4-5 4z"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></symbol>
+<symbol id="i-watch" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9 6l1-3h4l1 3M9 18l1 3h4l1-3M12 9.5V12l1.5 1"/></symbol>
 <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
 </defs></svg><header class="hd"><div class="lw"><a href="/" aria-label="ScribeWorks home"><img class="lt" src="/lockup-light.svg" alt="ScribeWorks" width="150" height="26"><img class="dk" src="/lockup-dark.svg" alt="ScribeWorks" width="150" height="26"></a>
   <nav><a class="wide" href="#how">How it works</a><a class="wide" href="#features">Features</a><a class="wide" href="#privacy">Privacy</a><a class="wide" href="#self-host">Self-host</a><a href="https://docs.scribeworks.app/">Docs</a><a class="gh" href="https://github.com/scribeworksapp/scribeworks" aria-label="ScribeWorks on GitHub"><svg class="i" aria-hidden="true"><use href="#i-gh"/></svg><span class="wide">GitHub</span></a></nav></div></header>
@@ -35,19 +40,19 @@
 <section class="hero"><div class="lw">
   <div class="copy">
     <h1>Record anything. Transcribed on your phone, stored on your server.</h1>
-    <p class="sub">ScribeWorks takes audio from your phone's mic, any audio file, or a Plaud recorder. It turns the audio into text on the phone and uploads both to a server you run. Read the summary on the web, search the transcript, and click any line to hear it.</p>
+    <p class="sub">ScribeWorks takes audio from your phone's mic, any audio file, or a Bluetooth voice recorder. It turns the audio into text on the phone and uploads both to a server you run. Read the summary on the web, search the transcript, and click any line to hear it.</p>
     <div class="cta"><a class="btn btn-p" href="https://docs.scribeworks.app/start/quickstart/">Run your own server</a><a class="btn btn-g" href="#get-the-app">Get the app</a></div>
     <div class="fine"><span><svg class="i s" aria-hidden="true"><use href="#i-check"/></svg>Open source, MIT</span><span><svg class="i s" aria-hidden="true"><use href="#i-check"/></svg>iOS and Android</span><span><svg class="i s" aria-hidden="true"><use href="#i-check"/></svg>No ScribeWorks cloud</span></div>
   </div>
-  <div class="hero-art"><picture><source srcset="/img/web-recording-dark.webp" media="(prefers-color-scheme: dark)"><img class="web" src="/img/web-recording-light.webp" width="2000" height="1158" alt="A recording on the web: the audio player above a transcript, with one line highlighted"></picture><picture><source srcset="/img/phone-recordings-dark.webp" media="(prefers-color-scheme: dark)"><img class="ph" src="/img/phone-recordings-light.webp" width="600" height="1254" alt="The phone app, listing recordings from a Plaud recorder and the phone mic"></picture></div>
+  <div class="hero-art"><picture><source srcset="/img/web-recording-dark.webp" media="(prefers-color-scheme: dark)"><img class="web" src="/img/web-recording-light.webp" width="2000" height="1158" alt="A recording on the web: the audio player above a transcript, with one line highlighted"></picture><picture><source srcset="/img/phone-recordings-dark.webp" media="(prefers-color-scheme: dark)"><img class="ph" src="/img/phone-recordings-light.webp" width="600" height="1254" alt="The phone app, listing recordings from a Bluetooth voice recorder and the phone mic"></picture></div>
 </div></section>
 
 <section class="sec" id="how"><div class="lw">
   <div class="shd"><span class="kick">How it works</span><h2>From any source to a transcript you can search</h2>
     <p>Every recording takes the same path, whatever it came from.</p></div>
   <ol class="how">
-    <li class="stp"><span class="n">1</span><h3>Any source</h3><p>Record with the phone, import a file, share one in from another app, or copy from a Plaud recorder over Bluetooth.</p>
-      <div class="vis"><span class="chip"><svg class="i s" aria-hidden="true"><use href="#i-mic"/></svg>Phone mic</span><span class="chip"><svg class="i s" aria-hidden="true"><use href="#i-file"/></svg>File</span><span class="chip"><svg class="i s" aria-hidden="true"><use href="#i-bt"/></svg>Plaud</span></div></li>
+    <li class="stp"><span class="n">1</span><h3>Any source</h3><p>Record with the phone, import a file, share one in from another app, or copy from a Bluetooth voice recorder.</p>
+      <div class="vis"><span class="chip"><svg class="i s" aria-hidden="true"><use href="#i-mic"/></svg>Phone mic</span><span class="chip"><svg class="i s" aria-hidden="true"><use href="#i-file"/></svg>File</span><span class="chip"><svg class="i s" aria-hidden="true"><use href="#i-bt"/></svg>Recorder</span></div></li>
     <li class="stp"><span class="n">2</span><h3>Your phone</h3><p>The phone transcribes the audio itself, with a speech model it downloads once. It works offline and uses no cloud speech service.</p>
       <div class="vis"><span class="pill p-run">Transcribing 63%</span><div class="bar"><i style="width:63%"></i></div></div></li>
     <li class="stp"><span class="n">3</span><h3>Your server</h3><p>The phone uploads the audio and the transcript to the ScribeWorks server you run. The server adds the summary and the speakers.</p>
@@ -57,7 +62,30 @@
   </ol>
 </div></section>
 
-<section class="sec alt" id="features"><div class="lw">
+<section class="sec alt" id="lock-screen"><div class="lw two mid">
+  <div class="l"><span class="kick">Lock screen</span><h2>As handy as a Bluetooth recorder. Not as bulky.</h2>
+    <p class="ptext">A pocket recorder is quick because one button starts it. On a phone you unlock it, find the app and tap Record. With ScribeWorks the phone can stay locked, from the first tap to the upload.</p>
+    <ul class="lsl">
+      <li><span class="li"><svg class="i s" aria-hidden="true"><use href="#i-mic"/></svg></span><span><b>Start with one tap.</b> Use the Record tile in Quick Settings on Android. On iPhone, use a Lock Screen control, Control Center, the Action button or Siri.</span></li>
+      <li><span class="li"><svg class="i s" aria-hidden="true"><use href="#i-pause"/></svg></span><span><b>Pause, bookmark or stop from the lock screen.</b> A card shows the time and the buttons work without unlocking.</span></li>
+      <li><span class="li"><svg class="i s" aria-hidden="true"><use href="#i-lock"/></svg></span><span><b>Put it back in your pocket.</b> After Stop the phone transcribes and uploads while it stays locked. The card shows each step, then Synced.</span></li>
+      <li><span class="li"><svg class="i s" aria-hidden="true"><use href="#i-watch"/></svg></span><span><b>Or use your watch.</b> A Wear OS watch or an Apple Watch can pause, bookmark and stop a recording.</span></li>
+    </ul>
+    <p class="small">The lock screen never shows a title, a name or transcript text. Starting from a locked phone is off until you turn it on, and on iPhone it needs iOS 18. Transcribing while locked needs iOS 26. Earlier versions sync when you open the app.</p></div>
+  <div class="r">
+    <div class="lock" role="img" aria-label="A locked phone with the ScribeWorks card: Recording 34:12, with Pause, Bookmark and Stop buttons">
+      <div class="lk-top"><svg class="i s" aria-hidden="true"><use href="#i-lock"/></svg><span class="lk-time">9:41</span><span class="lk-date">Monday 7 December</span></div>
+      <div class="lcard"><div class="la"><img src="/favicon.svg" alt="" width="16" height="16">ScribeWorks</div>
+        <div class="lt1">Recording <span class="mono">34:12</span></div>
+        <div class="lbtns"><span class="lb"><svg class="i s" aria-hidden="true"><use href="#i-pause"/></svg>Pause</span><span class="lb"><svg class="i s" aria-hidden="true"><use href="#i-bookmark"/></svg>Bookmark</span><span class="lb stop"><svg class="i s" aria-hidden="true"><use href="#i-stop"/></svg>Stop</span></div></div>
+    </div>
+    <ol class="lflow" aria-label="What the card shows, from Record to Synced">
+      <li><span class="pill p-rec">Recording</span></li><li><span class="pill p-run">Transcribing 42%</span></li><li><span class="pill p-run">Uploading</span></li><li><span class="pill p-ok"><svg class="i s" aria-hidden="true"><use href="#i-check"/></svg>Synced</span></li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="sec" id="features"><div class="lw">
   <div class="shd"><span class="kick">Features</span><h2>What your server adds to a recording</h2>
     <p>Each recording gets a summary, a clean transcript and speaker names. You can share it, ask an agent about it, or send it to your other tools.</p></div>
   <div class="feats">
@@ -92,7 +120,7 @@
   </div>
 </div></section>
 
-<section class="sec" id="privacy"><div class="lw two">
+<section class="sec alt" id="privacy"><div class="lw two">
   <div class="l"><span class="kick">Privacy</span><h2>Your audio goes to two places, your phone and your server</h2>
     <p class="ptext">There is no ScribeWorks cloud. You don't make an account with us, and we never see your recordings. The code is open, so you can check.</p>
     <a class="lnk more" href="/privacy">Read the privacy policy <svg class="i s" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
@@ -100,12 +128,12 @@
     <div><span class="ck"><svg class="i s" aria-hidden="true"><use href="#i-check"/></svg></span><b>Transcribed on your phone</b><span class="d">Speech-to-text runs on the device. Your audio never goes to a transcription service.</span></div>
     <div><span class="ck"><svg class="i s" aria-hidden="true"><use href="#i-check"/></svg></span><b>Stored on your server</b><span class="d">Recordings and transcripts live on the server you run, on your own disk.</span></div>
     <div><span class="ck"><svg class="i s" aria-hidden="true"><use href="#i-check"/></svg></span><b>You pick the model</b><span class="d">Summaries and clean-up use the language model your admin picks, which can run on your own network. They send it transcript text. With a local model, the text stays there. With a cloud model, the text goes to that provider. Audio never goes to an LLM.</span></div>
-    <div><span class="ck"><svg class="i s" aria-hidden="true"><use href="#i-check"/></svg></span><b>No Plaud cloud</b><span class="d">After a one-time unlock, the app copies recordings straight from the Plaud over Bluetooth.</span></div>
+    <div><span class="ck"><svg class="i s" aria-hidden="true"><use href="#i-check"/></svg></span><b>Straight from your recorder</b><span class="d">The app copies recordings from a Bluetooth voice recorder to the phone directly, not through the recorder maker's cloud.</span></div>
     <div><span class="ck"><svg class="i s" aria-hidden="true"><use href="#i-check"/></svg></span><b>You choose who gets in</b><span class="d">People sign in with Google or through your identity proxy, and an admin approves or invites each one.</span></div>
   </div>
 </div></section>
 
-<section class="sec alt" id="self-host"><div class="lw two mid">
+<section class="sec" id="self-host"><div class="lw two mid">
   <div class="l"><span class="kick">Self-host</span><h2>Your server in one command</h2>
     <p class="ptext">Save a compose file, add your Google sign-in details, and start it.</p>
     <ul class="ticks">
@@ -128,18 +156,18 @@
   </div>
 </div></section>
 
-<section class="sec" id="sources"><div class="lw">
+<section class="sec alt" id="sources"><div class="lw">
   <div class="shd"><span class="kick">Sources</span><h2>Not tied to one recorder</h2>
     <p>Audio comes in through sources. Each one feeds the same pipeline, so adding a recorder later doesn't change anything else.</p></div>
   <div class="srcs">
     <div class="srcc"><span class="si"><svg class="i l" aria-hidden="true"><use href="#i-mic"/></svg></span><h3>Phone microphone</h3><p>Record in the app. A level meter shows it can hear you, and it transcribes when you stop.</p><picture><source srcset="/img/phone-record-dark.webp" media="(prefers-color-scheme: dark)"><img class="ph" src="/img/phone-record-light.webp" width="600" height="1254" alt="Recording with the phone mic, with a level meter and a timer" loading="lazy" decoding="async"></picture></div>
     <div class="srcc"><span class="si"><svg class="i l" aria-hidden="true"><use href="#i-share"/></svg></span><h3>Audio files</h3><p>Import a file, or use "Share to ScribeWorks" from WhatsApp, Voice Memos, a podcast app or anywhere else.</p><picture><source srcset="/img/phone-share-in-dark.webp" media="(prefers-color-scheme: dark)"><img class="ph" src="/img/phone-share-in-light.webp" width="600" height="1254" alt="An audio file shared into ScribeWorks from another app" loading="lazy" decoding="async"></picture></div>
-    <div class="srcc"><span class="si"><svg class="i l" aria-hidden="true"><use href="#i-bt"/></svg></span><h3>Plaud recorder</h3><p>The app copies new recordings over Bluetooth in the background while the recorder is nearby. It works with the NOTE and the NOTE Pro, and needs no Plaud account or cloud.</p><picture><source srcset="/img/phone-plaud-dark.webp" media="(prefers-color-scheme: dark)"><img class="ph" src="/img/phone-plaud-light.webp" width="600" height="1254" alt="Connecting a Plaud recorder in the app" loading="lazy" decoding="async"></picture></div>
+    <div class="srcc"><span class="si"><svg class="i l" aria-hidden="true"><use href="#i-bt"/></svg></span><h3>Bluetooth voice recorder</h3><p>The app copies new recordings over Bluetooth in the background while the recorder is nearby, even with the app closed.</p><picture><source srcset="/img/phone-recorder-dark.webp" media="(prefers-color-scheme: dark)"><img class="ph" src="/img/phone-recorder-light.webp" width="600" height="1254" alt="A voice recorder in the app, copying its new recordings in the background" loading="lazy" decoding="async"></picture></div>
   </div>
-  <div class="laterrow"><span class="pill p-dev">Later</span><span class="lc"><svg class="i s" aria-hidden="true"><use href="#i-bt"/></svg>Other voice recorders</span><span class="lc"><svg class="i s" aria-hidden="true"><use href="#i-folder"/></svg>A watched folder</span><span class="lc"><svg class="i s" aria-hidden="true"><use href="#i-cloud"/></svg>Cloud accounts</span></div>
+  <div class="laterrow"><span class="pill p-dev">Later</span><span class="lc"><svg class="i s" aria-hidden="true"><use href="#i-bt"/></svg>More voice recorders</span><span class="lc"><svg class="i s" aria-hidden="true"><use href="#i-folder"/></svg>A watched folder</span><span class="lc"><svg class="i s" aria-hidden="true"><use href="#i-cloud"/></svg>Cloud accounts</span></div>
 </div></section>
 
-<section class="sec alt" id="get-the-app"><div class="lw getapp">
+<section class="sec" id="get-the-app"><div class="lw getapp">
   <span class="kick">Phone app</span><h2>Get the app</h2>
   <p class="ptext">The app is free on iOS and Android. Type your server's address, sign in, and start recording.</p>
   <!-- Launch day: put the numeric App Store id in the first link. The Play link uses the app's package name. -->
@@ -150,11 +178,11 @@
 <footer class="ft"><div class="lw">
   <div class="cols">
     <div class="b"><img class="lt" src="/lockup-light.svg" alt="ScribeWorks" width="150" height="26"><img class="dk" src="/lockup-dark.svg" alt="ScribeWorks" width="150" height="26"><span>Record anything. Transcribed on your phone, stored on your server.</span></div>
-    <div><h4>Product</h4><div class="lk"><a href="#how">How it works</a><a href="#features">Features</a><a href="#privacy">Privacy</a><a href="#sources">Sources</a><a href="#get-the-app">Get the app</a></div></div>
+    <div><h4>Product</h4><div class="lk"><a href="#how">How it works</a><a href="#lock-screen">Lock screen</a><a href="#features">Features</a><a href="#privacy">Privacy</a><a href="#sources">Sources</a><a href="#get-the-app">Get the app</a></div></div>
     <div><h4>Docs</h4><div class="lk"><a href="https://docs.scribeworks.app/start/quickstart/">Install with Docker</a><a href="https://docs.scribeworks.app/start/configuration/">Configuration</a><a href="https://docs.scribeworks.app/">All docs</a></div></div>
     <div><h4>Project</h4><div class="lk"><a href="https://github.com/scribeworksapp/scribeworks">GitHub</a><a href="https://github.com/scribeworksapp/scribeworks/releases">Releases</a><a href="/privacy">Privacy policy</a></div></div>
   </div>
-  <div class="legal"><span>Open source under the MIT licence.</span><span>Plaud is a trademark of its owner. ScribeWorks isn't affiliated with Plaud.</span></div>
+  <div class="legal"><span>Open source under the MIT licence.</span></div>
 </div></footer>
 <script src="/site.js" defer></script>
 </body>
