@@ -14,7 +14,6 @@ import path from 'node:path';
 const SHOTS = [
   ['web-recording', 'scr-2-v1', 'W2', 2000],
   ['phone-recordings', 'scr-2-v1', 'P2', 600],
-  ['phone-record', 'scr-2-v1', 'P3', 600],
   ['phone-share-in', 'scr-2-v1', 'P9', 600],
   ['phone-recorder', 'scr-2-v1', 'P8', 600],
   ['summary', 'scr-3-summaries', 'W6', 2000],

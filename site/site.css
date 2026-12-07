@@ -136,21 +136,8 @@ h2 { font-size: 32px; line-height: 1.15; letter-spacing: -0.018em; color: var(--
 .lsl { margin: 4px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; font-size: 15px; color: var(--ink-dim); }
 .lsl li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: start; }
 .lsl .li { width: 28px; height: 28px; border-radius: 8px; background: var(--signal-soft); color: var(--signal-text); display: grid; place-items: center; }
-.lock { border-radius: 28px; padding: 26px 20px 96px; display: grid; gap: 10px; background: linear-gradient(165deg, #2c3646 0%, #3b3a44 55%, #6a4a38 100%); box-shadow: var(--shadow); max-width: 440px; width: 100%; justify-self: center; }
-.lk-top { display: grid; justify-items: center; color: #f3eee7; margin-bottom: 12px; gap: 2px; }
-.lk-time { font-size: 64px; line-height: 1; font-weight: 650; letter-spacing: -0.03em; }
-.lk-date { font-size: 14px; opacity: .85; }
-.lcard { background: rgba(250, 247, 242, .94); color: #1d1a17; border-radius: 18px; padding: 13px 15px; display: grid; gap: 7px; }
-.lcard .la { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: #6b635a; }
-.lcard .la img { width: 16px; height: 16px; border-radius: 4px; }
-.lcard .lt1 { font-size: 18px; font-weight: 700; }
-.lbtns { display: flex; gap: 6px; flex-wrap: wrap; }
-.lb { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: #ede6db; font-size: 13.5px; font-weight: 650; }
-.lb.stop { background: #c8401e; color: #fff; }
-.lflow { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; }
-.lflow li { display: inline-flex; align-items: center; gap: 6px; }
-.lflow li + li::before { content: ""; width: 7px; height: 7px; border-top: 2px solid var(--ink-faint); border-right: 2px solid var(--ink-faint); transform: rotate(45deg); margin-right: 4px; }
-.p-rec { background: var(--signal-soft); color: var(--signal-text); }
+.lock { border-radius: 28px; padding: 22px 18px; display: grid; gap: 12px; background: linear-gradient(165deg, #2c3646 0%, #3b3a44 55%, #6a4a38 100%); box-shadow: var(--shadow); max-width: 440px; width: 100%; justify-self: center; }
+.lock img { display: block; width: 100%; height: auto; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .25)); }
 .alt .srcc { background: var(--ground); }
 
 /* sources */
@@ -199,9 +186,6 @@ h2 { font-size: 32px; line-height: 1.15; letter-spacing: -0.018em; color: var(--
   .feats { gap: 56px; }
 }
 @media (max-width: 640px) {
-  .lk-time { font-size: 52px; }
-  .lock { padding-bottom: 56px; }
-  .lb { padding: 6px 10px; font-size: 13px; gap: 5px; }
   .lw { padding: 0 18px; }
   .hd .lw { height: 54px; gap: 12px; }
   .hd img { height: 22px; }
