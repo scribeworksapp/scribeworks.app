@@ -12,7 +12,7 @@ This is the landing page for ScribeWorks. The app itself lives in [`scribeworksa
 
 ## Pictures
 
-The pictures in `site/img` come from the design mockups in the app repo. To render them again you need `playwright-core`, a Chromium binary and `cwebp`:
+Most pictures in `site/img` come from the design mockups in the app repo. `phone-record.webp` and the `lock-card-*.webp` cards are screenshots from a real phone, and `tools/shoot.mjs` leaves them alone. To render the mockups again you need `playwright-core`, a Chromium binary and `cwebp`:
 
 ```sh
 CHROME=<path to chrome-headless-shell> node tools/shoot.mjs <path to scribeworks>/design
