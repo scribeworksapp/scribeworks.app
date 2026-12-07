@@ -16,7 +16,7 @@ const SHOTS = [
   ['phone-recordings', 'scr-2-v1', 'P2', 600],
   ['phone-record', 'scr-2-v1', 'P3', 600],
   ['phone-share-in', 'scr-2-v1', 'P9', 600],
-  ['phone-plaud', 'scr-2-v1', 'P7', 600],
+  ['phone-recorder', 'scr-2-v1', 'P8', 600],
   ['summary', 'scr-3-summaries', 'W6', 2000],
   ['clean-up', 'scr-4-cleanup', 'W7', 2000],
   ['speakers', 'scr-5-speakers', 'W6', 2000],
@@ -24,6 +24,17 @@ const SHOTS = [
   ['agents', 'scr-7-mcp', 'W6', 2000],
   ['share', 'scr-8-10-signin-sharing', 'W10', 2000],
   ['webhooks', 'scr-9-webhooks', 'W10', 2000],
+];
+
+// Text changed in the mockups before the shot. The summary mockup was drawn before speakers
+// existed, so its note about that goes. The site names no recorder brand, so the v1 mockups'
+// brand name becomes a generic one. Longer strings first.
+const TEXT_SWAPS = [
+  [" Speakers aren't identified yet, so check them.", ''],
+  ['Plaud NOTE nearby', 'Recorder nearby'],
+  ['Plaud NOTE', 'Voice recorder'],
+  ['the Plaud app', "the recorder's own app"],
+  ['Plaud', 'Recorder'],
 ];
 
 const design = path.resolve(process.argv[2]);
@@ -38,13 +49,12 @@ for (const [name, dir, id, width] of SHOTS) {
     folder = dir;
     await page.goto(pathToFileURL(path.join(design, dir, `${dir}-mockups.html`)).href, { waitUntil: 'load' });
     await page.addStyleTag({ content: '.controls, .qref { display: none !important; }' });
-    // The summary mockup was drawn before speakers existed; drop the note that says so.
-    await page.evaluate(() => {
+    await page.evaluate((swaps) => {
       const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
       for (let n; (n = walk.nextNode()); ) {
-        n.textContent = n.textContent.replace(" Speakers aren't identified yet, so check them.", '');
+        for (const [from, to] of swaps) n.textContent = n.textContent.replaceAll(from, to);
       }
-    });
+    }, TEXT_SWAPS);
   }
   const frame = await page.evaluateHandle((want) => {
     for (const w of document.querySelectorAll('.ph-wrap, .web-wrap')) {
