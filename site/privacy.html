@@ -33,7 +33,7 @@
   <nav><a class="wide" href="/#how">How it works</a><a class="wide" href="/#features">Features</a><a class="wide" href="/#privacy">Privacy</a><a class="wide" href="/#self-host">Self-host</a><a href="https://docs.scribeworks.app/">Docs</a><a class="gh" href="https://github.com/scribeworksapp/scribeworks" aria-label="ScribeWorks on GitHub"><svg class="i" aria-hidden="true"><use href="#i-gh"/></svg><span class="wide">GitHub</span></a></nav></div></header>
 <main class="doc">
   <h1>Privacy policy</h1>
-  <p class="meta">Last updated 5 December 2026</p>
+  <p class="meta">Last updated 10 December 2026</p>
   <p>ScribeWorks is open source software. The project doesn't run a service, so it has no accounts and no servers that receive your data. This page covers the ScribeWorks phone app, the ScribeWorks server software, and this website.</p>
 
   <h2>What the ScribeWorks project collects</h2>
@@ -49,7 +49,7 @@
 
   <h2>What the app asks permission for</h2>
   <ul>
-    <li>The microphone, to record when you press record.</li>
+    <li>The microphone, to record when you press record, and to read the passages that make a voice profile.</li>
     <li>Bluetooth, to copy recordings from a recorder you connect.</li>
     <li>Files you pick or share into the app, to import them.</li>
   </ul>
@@ -60,6 +60,17 @@
 
   <h2>Summaries, clean-up and other AI features</h2>
   <p>The server sends transcript text to the language model its admin chose. With a model on the server's own network, the text stays there. A cloud model receives the text, and that provider's terms apply. The server's settings show which is in use. The server never sends audio to a language model.</p>
+
+  <h2>Voice profiles</h2>
+  <p>Voice profiles are off unless your server's admin turns them on. Making one is your choice, and the app asks you to agree first.</p>
+  <ul>
+    <li>A voice print is a biometric identifier. Yours is kept on your organisation's server and on the phones you're signed in on. On a phone it sits in secure storage with no cloud backup. The app never sends it to the ScribeWorks project.</li>
+    <li>You make it by reading a few passages aloud. The server doesn't keep that audio.</li>
+    <li>The server uses it only to name you in your own recordings.</li>
+    <li>You can delete it at any time. The server also deletes it after a set time unused, 12 months unless the admin changes that. A phone drops its copy when you sign out, or after 30 days without a sync.</li>
+    <li>Removing the app doesn't remove it. An iPhone keeps secure-storage items after an uninstall, so delete your profile first.</li>
+  </ul>
+  <p>The <a class="lnk" href="https://docs.scribeworks.app/admin/voice-profiles-law/">voice profiles page in the docs</a> covers the legal side for admins.</p>
 
   <h2>Agents and webhooks</h2>
   <p>If you connect an agent or add a webhook, your server sends the data you allowed to that agent or URL. You can remove either one in Settings.</p>
