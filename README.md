@@ -6,17 +6,24 @@ This is the landing page for ScribeWorks. The app itself lives in [`scribeworksa
 
 ## Before it goes live
 
-- Put the numeric App Store id in the App Store badge link in `site/index.html` (search for `APP_STORE_ID`). Nothing fills it in: the deploy workflow publishes `site/` as it is.
 - Check the docs links (`/start/quickstart/` and `/start/configuration/`) against the docs site.
 - Swap the drawn store badges for Apple's and Google's official badge artwork.
 
 ## Pictures
 
-Most pictures in `site/img` come from the design mockups in the app repo. `phone-record.webp` and the `lock-card-*.webp` cards are screenshots from a real phone, and `tools/shoot.mjs` leaves them alone. To render the mockups again you need `playwright-core`, a Chromium binary and `cwebp`:
+The pictures in `site/img` are drawn from the app's own screens with made-up sample data, in the app repo. To draw them again:
 
 ```sh
-CHROME=<path to chrome-headless-shell> node tools/shoot.mjs <path to scribeworks>/design
+# In the app repo, with Docker running
+cd src/ScribeWorks.Client && pnpm run pictures -- -g landing
+cd ../ScribeWorks.Mobile && pnpm run pictures -- -g landing
+
+# Here
+npm install --no-save sharp
+node tools/webp.mjs <path to scribeworks>/src/pictures-out
 ```
+
+The `lock-card-*.webp` cards are photos of a real phone, and `pitch-video.webp` is the video's thumbnail. The script leaves both alone.
 
 ## Run it locally
 

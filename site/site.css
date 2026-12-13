@@ -68,7 +68,7 @@ h1 { font-size: 48px; line-height: 1.06; letter-spacing: -0.028em; color: var(--
 .fine svg { color: var(--ok); }
 .hero-art { position: relative; padding: 0 0 34px; }
 .hero-art .web { width: 90%; border-radius: 10px; box-shadow: var(--shadow); border: 1px solid var(--edge-strong); }
-.ph { border-radius: 13.5% / 6.5%; }
+.ph { border-radius: 13.5% / 6.5%; border: 1px solid var(--edge-strong); }
 .hero-art .ph { position: absolute; right: 0; bottom: 0; width: 31%; filter: drop-shadow(0 14px 30px rgba(0, 0, 0, .28)); }
 
 /* sections */
@@ -206,6 +206,9 @@ h2 { font-size: 32px; line-height: 1.15; letter-spacing: -0.018em; color: var(--
   .hero .lw { padding-top: 36px; padding-bottom: 44px; }
   .sec { padding: 48px 0; }
   h2 { font-size: 26px; }
+  /* A picture too small to read on a phone sets --mz, --mx, --my and --ma to zoom in further here. */
+  .shot { aspect-ratio: var(--ma, var(--a, 16 / 10)); }
+  .shot img { width: calc(var(--mz, var(--z, 1)) * 100%); margin: calc(var(--my, var(--y, 0%)) * -1) 0 0 calc(var(--mx, var(--x, 0%)) * -1); }
   .shd { margin-bottom: 24px; }
   .shd p, .ptext { font-size: 15.5px; }
   .feat h3 { font-size: 21px; }
