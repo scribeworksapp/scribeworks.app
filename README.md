@@ -2,21 +2,28 @@
 
 This is the landing page for ScribeWorks. The app itself lives in [`scribeworksapp/scribeworks`](https://github.com/scribeworksapp/scribeworks), and the documentation in [`scribeworksapp/docs`](https://github.com/scribeworksapp/docs).
 
-[`site/`](site/) is the website: plain HTML and CSS with no build step. `index.html` is the landing page and `privacy.html` is the privacy policy at `scribeworks.app/privacy`. `site.js` only adds the copy buttons on the code boxes. The site sets no cookies and has no analytics. [`AGENTS.md`](AGENTS.md) sets out how the page pitches. Read it before you change any copy.
+[`site/`](site/) is the website: plain HTML and CSS with no build step. `index.html` is the landing page and `privacy.html` is the privacy policy at `scribeworks.app/privacy`. `site.js` adds the copy buttons on the code boxes and plays the video in the page. The site sets no cookies and has no analytics. The video's player comes from YouTube and loads only after a click; without JavaScript it is a link. [`AGENTS.md`](AGENTS.md) sets out how the page pitches. Read it before you change any copy.
 
 ## Before it goes live
 
-- Put the numeric App Store id in the App Store badge link in `site/index.html` (search for `APP_STORE_ID`).
 - Check the docs links (`/start/quickstart/` and `/start/configuration/`) against the docs site.
 - Swap the drawn store badges for Apple's and Google's official badge artwork.
 
 ## Pictures
 
-Most pictures in `site/img` come from the design mockups in the app repo. `phone-record.webp` and the `lock-card-*.webp` cards are screenshots from a real phone, and `tools/shoot.mjs` leaves them alone. To render the mockups again you need `playwright-core`, a Chromium binary and `cwebp`:
+The pictures in `site/img` are drawn from the app's own screens with made-up sample data, in the app repo. To draw them again:
 
 ```sh
-CHROME=<path to chrome-headless-shell> node tools/shoot.mjs <path to scribeworks>/design
+# In the app repo, with Docker running
+cd src/ScribeWorks.Client && pnpm run pictures -- -g landing
+cd ../ScribeWorks.Mobile && pnpm run pictures -- -g landing
+
+# Here
+npm install --no-save sharp
+node tools/webp.mjs <path to scribeworks>/src/pictures-out
 ```
+
+The `lock-card-*.webp` cards are photos of a real phone, and `pitch-video.webp` is the video's thumbnail. The script leaves both alone.
 
 ## Run it locally
 

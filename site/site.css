@@ -68,7 +68,7 @@ h1 { font-size: 48px; line-height: 1.06; letter-spacing: -0.028em; color: var(--
 .fine svg { color: var(--ok); }
 .hero-art { position: relative; padding: 0 0 34px; }
 .hero-art .web { width: 90%; border-radius: 10px; box-shadow: var(--shadow); border: 1px solid var(--edge-strong); }
-.ph { border-radius: 13.5% / 6.5%; }
+.ph { border-radius: 13.5% / 6.5%; border: 1px solid var(--edge-strong); }
 .hero-art .ph { position: absolute; right: 0; bottom: 0; width: 31%; filter: drop-shadow(0 14px 30px rgba(0, 0, 0, .28)); }
 
 /* sections */
@@ -78,6 +78,16 @@ h2 { font-size: 32px; line-height: 1.15; letter-spacing: -0.018em; color: var(--
 .kick { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-faint); }
 .shd { display: grid; gap: 10px; max-width: 680px; margin-bottom: 34px; }
 .shd p, .ptext { font-size: 16.5px; color: var(--ink-muted); }
+
+/* video */
+.vid { aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; border: 1px solid var(--edge-strong); box-shadow: var(--shadow); background: #151210; margin-bottom: 16px; }
+.vid iframe { display: block; width: 100%; height: 100%; border: 0; }
+.vid .play { display: block; position: relative; height: 100%; }
+.vid .play:focus-visible { outline: 3px solid var(--signal); outline-offset: -3px; }
+.vid img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.vid .pb { position: absolute; inset: 0; margin: auto; width: 76px; height: 76px; border-radius: 50%; background: #c8401e; display: grid; place-items: center; box-shadow: 0 8px 30px rgba(0, 0, 0, .45); }
+.vid .pb svg { width: 38px; height: 38px; fill: #fff; }
+.vid .play:hover .pb { filter: brightness(1.1); }
 
 /* how it works */
 .how { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; list-style: none; margin: 0; padding: 0; }
@@ -196,6 +206,9 @@ h2 { font-size: 32px; line-height: 1.15; letter-spacing: -0.018em; color: var(--
   .hero .lw { padding-top: 36px; padding-bottom: 44px; }
   .sec { padding: 48px 0; }
   h2 { font-size: 26px; }
+  /* A picture too small to read on a phone sets --mz, --mx, --my and --ma to zoom in further here. */
+  .shot { aspect-ratio: var(--ma, var(--a, 16 / 10)); }
+  .shot img { width: calc(var(--mz, var(--z, 1)) * 100%); margin: calc(var(--my, var(--y, 0%)) * -1) 0 0 calc(var(--mx, var(--x, 0%)) * -1); }
   .shd { margin-bottom: 24px; }
   .shd p, .ptext { font-size: 15.5px; }
   .feat h3 { font-size: 21px; }

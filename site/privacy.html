@@ -42,21 +42,34 @@
   <h2>What the app does with your recordings</h2>
   <ul>
     <li>The app turns audio into text on your phone. It doesn't send audio to a transcription service.</li>
-    <li>The app uploads each recording and its transcript to the ScribeWorks server whose address you typed in. It sends them nowhere else.</li>
-    <li>The app downloads its speech model once. That download contains none of your data.</li>
+    <li>The app also finds who spoke on your phone. If it can't, your server does that from the audio.</li>
+    <li>The app uploads each recording's transcript and speakers to the ScribeWorks server whose address you typed in. The audio goes too, unless you turn off Upload audio in Settings. It sends them nowhere else.</li>
     <li>Recordings wait on your phone until they are uploaded. Removing the app removes them from the phone.</li>
+  </ul>
+
+  <h2>What the app downloads</h2>
+  <p>The speech and speaker models don't ship inside the app. The app downloads them from Hugging Face, from a fixed version, and checks each file's checksum. A download contains none of your data.</p>
+  <ul>
+    <li>A speech model, when you pick it, in setup or in Settings. There are four: Whisper small (375 MB), Parakeet TDT 0.6B v3 (671 MB), GigaSpeech 2 Thai (157 MB) and SenseVoice Small (240 MB). The app downloads a model once, and only the ones you choose.</li>
+    <li>The speaker models (about 34 MB), which find who spoke.</li>
   </ul>
 
   <h2>What the app asks permission for</h2>
   <ul>
     <li>The microphone, to record when you press record, and to read the passages that make a voice profile.</li>
     <li>Bluetooth, to copy recordings from a recorder you connect.</li>
+    <li>Notifications, to show the recording card and sync progress.</li>
+    <li>Running in the background, so a recording, a copy from a recorder or a sync can carry on while the screen is off.</li>
     <li>Files you pick or share into the app, to import them.</li>
   </ul>
 
   <h2>Your server</h2>
   <p>Whoever runs your ScribeWorks server holds your recordings, your transcripts, and the name and email address you signed in with. That may be you, your company or someone else. Ask them how they keep, share and delete that data. The project can't see it or delete it for you.</p>
   <p>When you sign in with Google, Google tells your server your name and email address. Google's own privacy policy covers that step.</p>
+  <p>If your server sits behind Microsoft Entra application proxy, the phone signs in to Microsoft in the system browser. Microsoft's privacy policy covers that step. The phone then sends the Microsoft access token only to your server, so the proxy lets its calls through.</p>
+
+  <h2>Voice recorders</h2>
+  <p>The app copies recordings from a Bluetooth voice recorder straight to your phone. Some recorders need a one-time sign-in with the account you made at the recorder's maker. The app uses your email and password for that one call to get the recorder's unlock keys, and never stores or logs the password. The unlock keys stay on your phone. The maker's privacy policy covers that sign-in.</p>
 
   <h2>Summaries, clean-up and other AI features</h2>
   <p>The server sends transcript text to the language model its admin chose. With a model on the server's own network, the text stays there. A cloud model receives the text, and that provider's terms apply. The server's settings show which is in use. The server never sends audio to a language model.</p>
@@ -80,6 +93,7 @@
 
   <h2>This website</h2>
   <p>scribeworks.app sets no cookies and runs no analytics. Our host, Cloudflare, processes your IP address to deliver the pages, as any web host does.</p>
+  <p>The home page has a video that is hosted on YouTube. Nothing loads from YouTube until you press play. After that Google receives your IP address and may store data in your browser, and Google's own privacy policy covers it.</p>
 
   <h2>Changes and questions</h2>
   <p>If this policy changes, the new version appears on this page with a new date. To ask a question, <a class="lnk" href="https://github.com/scribeworksapp/scribeworks/issues">open an issue on GitHub</a>.</p>
