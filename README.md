@@ -6,7 +6,7 @@ This is the landing page for ScribeWorks. The app itself lives in [`scribeworksa
 
 ## Before it goes live
 
-- Put the numeric App Store id in the App Store badge link in `site/index.html` (search for `APP_STORE_ID`).
+- Put the numeric App Store id in the App Store badge link in `site/index.html` (search for `APP_STORE_ID`). Nothing fills it in: the deploy workflow publishes `site/` as it is.
 - Check the docs links (`/start/quickstart/` and `/start/configuration/`) against the docs site.
 - Swap the drawn store badges for Apple's and Google's official badge artwork.
 
