@@ -4,7 +4,7 @@ The landing page for ScribeWorks. [`README.md`](README.md) covers running, deplo
 
 The page pitches the whole plan as built: v1 plus summaries, clean-up, speakers, model choice, sign-in and sharing, agents (MCP) and webhooks. It was written ahead of the code on SCR-12 and goes live when those features have shipped, so check each claim against `main` of the app before the site is published.
 
-The order is the hero, how it works, the features, privacy, self-host, sources, get the app. `site/privacy.html` is the privacy policy that both store listings link to. Keep it true to what the app does, and change its date when you change its meaning.
+The order is the hero, the video, how it works, the features, privacy, self-host, sources, get the app. `site/privacy.html` is the privacy policy that both store listings link to. Keep it true to what the app does, and change its date when you change its meaning.
 
 ## Pitching rules (same as slideworks.app)
 

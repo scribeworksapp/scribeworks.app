@@ -79,6 +79,16 @@ h2 { font-size: 32px; line-height: 1.15; letter-spacing: -0.018em; color: var(--
 .shd { display: grid; gap: 10px; max-width: 680px; margin-bottom: 34px; }
 .shd p, .ptext { font-size: 16.5px; color: var(--ink-muted); }
 
+/* video */
+.vid { aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; border: 1px solid var(--edge-strong); box-shadow: var(--shadow); background: #151210; margin-bottom: 16px; }
+.vid iframe { display: block; width: 100%; height: 100%; border: 0; }
+.vid .play { display: block; position: relative; height: 100%; }
+.vid .play:focus-visible { outline: 3px solid var(--signal); outline-offset: -3px; }
+.vid img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.vid .pb { position: absolute; inset: 0; margin: auto; width: 76px; height: 76px; border-radius: 50%; background: #c8401e; display: grid; place-items: center; box-shadow: 0 8px 30px rgba(0, 0, 0, .45); }
+.vid .pb svg { width: 38px; height: 38px; fill: #fff; }
+.vid .play:hover .pb { filter: brightness(1.1); }
+
 /* how it works */
 .how { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; list-style: none; margin: 0; padding: 0; }
 .how .stp { background: var(--panel); border: 1px solid var(--edge); border-radius: 14px; padding: 18px; display: grid; gap: 9px; align-content: start; position: relative; }

@@ -2,7 +2,7 @@
 
 This is the landing page for ScribeWorks. The app itself lives in [`scribeworksapp/scribeworks`](https://github.com/scribeworksapp/scribeworks), and the documentation in [`scribeworksapp/docs`](https://github.com/scribeworksapp/docs).
 
-[`site/`](site/) is the website: plain HTML and CSS with no build step. `index.html` is the landing page and `privacy.html` is the privacy policy at `scribeworks.app/privacy`. `site.js` only adds the copy buttons on the code boxes. The site sets no cookies and has no analytics. [`AGENTS.md`](AGENTS.md) sets out how the page pitches. Read it before you change any copy.
+[`site/`](site/) is the website: plain HTML and CSS with no build step. `index.html` is the landing page and `privacy.html` is the privacy policy at `scribeworks.app/privacy`. `site.js` adds the copy buttons on the code boxes and plays the video in the page. The site sets no cookies and has no analytics. The video's player comes from YouTube and loads only after a click; without JavaScript it is a link. [`AGENTS.md`](AGENTS.md) sets out how the page pitches. Read it before you change any copy.
 
 ## Before it goes live
 
