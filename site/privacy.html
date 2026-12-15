@@ -33,7 +33,7 @@
   <nav><a class="wide" href="/#how">How it works</a><a class="wide" href="/#features">Features</a><a class="wide" href="/#privacy">Privacy</a><a class="wide" href="/#self-host">Self-host</a><a href="https://docs.scribeworks.app/">Docs</a><a class="gh" href="https://github.com/scribeworksapp/scribeworks" aria-label="ScribeWorks on GitHub"><svg class="i" aria-hidden="true"><use href="#i-gh"/></svg><span class="wide">GitHub</span></a></nav></div></header>
 <main class="doc">
   <h1>Privacy policy</h1>
-  <p class="meta">Last updated 13 December 2026</p>
+  <p class="meta">Last updated 15 December 2026</p>
   <p>ScribeWorks is open source software. The project doesn't run a service, so it has no accounts and no servers that receive your data. This page covers the ScribeWorks phone app, the ScribeWorks server software, and this website.</p>
 
   <h2>What the ScribeWorks project collects</h2>
@@ -44,6 +44,7 @@
     <li>The app turns audio into text on your phone. It doesn't send audio to a transcription service.</li>
     <li>The app also finds who spoke on your phone. If it can't, your server does that from the audio.</li>
     <li>The app uploads each recording's transcript and speakers to the ScribeWorks server whose address you typed in. The audio goes too, unless you turn off Upload audio in Settings. It sends them nowhere else.</li>
+    <li>With each transcript, the phone also tells your server how it was made. That means the speech model and its file version, the phone model, the system and app versions, when it finished, how long transcribing took, how often it paused for heat or low battery, and whether vocabulary hints were used. It sends these whether or not you join Help improve transcription, and the What leaves this phone page in the app lists them. They hold none of your words.</li>
     <li>Recordings wait on your phone until they are uploaded. Removing the app removes them from the phone.</li>
   </ul>
 
@@ -65,6 +66,7 @@
 
   <h2>Your server</h2>
   <p>Whoever runs your ScribeWorks server holds your recordings, your transcripts, and the name and email address you signed in with. That may be you, your company or someone else. Ask them how they keep, share and delete that data. The project can't see it or delete it for you.</p>
+  <p>ScribeWorks is self-hosted, so the admin of each server decides what happens to the data on it and is responsible for it. The project isn't the controller of data on anyone's server.</p>
   <p>When you sign in with Google, Google tells your server your name and email address. Google's own privacy policy covers that step.</p>
   <p>If your server sits behind Microsoft Entra application proxy, the phone signs in to Microsoft in the system browser. Microsoft's privacy policy covers that step. The phone then sends the Microsoft access token only to your server, so the proxy lets its calls through.</p>
 
@@ -73,6 +75,34 @@
 
   <h2>Summaries, clean-up and other AI features</h2>
   <p>The server sends transcript text to the language model its admin chose. With a model on the server's own network, the text stays there. A cloud model receives the text, and that provider's terms apply. The server's settings show which is in use. The server never sends audio to a language model.</p>
+
+  <h2>Help improve transcription</h2>
+  <p>Speech models get names and technical words wrong. Help improve transcription lets you fix those words in your own recordings, so your server can learn from the fixes. It is off until you turn it on, and it is one switch for your account. The phone and the web show the same switch. The app and the web both list the five points below before you turn it on.</p>
+  <ul>
+    <li>You can correct words on the web. Fixing words is always your choice.</li>
+    <li>Your recordings and corrections are used to test and train the speech models your server offers.</li>
+    <li>Your server's admins can see what you change. That means the words before and after, whose recording it was, its date, its length and its speech model. They see it on an admin-only page that shows no titles and no links, and they can't open the recording from it.</li>
+    <li>It stays on your server unless an admin exports it. Nothing is sent to the ScribeWorks project.</li>
+    <li>Other people's voices are in your recordings too. Make sure they are happy for you to use them this way.</li>
+  </ul>
+  <p>How it works:</p>
+  <ul>
+    <li>To join, you need at least one recording of your own with its audio on the server. If you turn off Upload audio on a phone while you are joined, the app asks first, because turning it off also turns off Help improve transcription for your whole account.</li>
+    <li>Only you can correct your own recordings, and only on the web. People a recording is shared with read the corrected text and can't change it.</li>
+    <li>A correction changes the stored transcript itself. Summaries, search, downloads, agents and webhooks on your server then use the corrected words.</li>
+    <li>Your server also keeps a history of each change. Each entry holds the words before and after, where in the recording it is, when you made it, who made it and which speech model transcribed that recording. The history holds no copy of the transcript.</li>
+  </ul>
+  <p>Exports and admins:</p>
+  <ul>
+    <li>Admins of a server can export the audio and corrections of the people who joined, to test and retrain speech models. Nothing leaves the server unless an admin exports it. What an admin does with an export is up to them, so ask your admin.</li>
+    <li>Admins can switch the feature off for the whole server. People who joined stay joined and count again if an admin switches it back on.</li>
+  </ul>
+  <p>Turning it off:</p>
+  <ul>
+    <li>The words you corrected stay corrected in your transcripts, and you can't correct more.</li>
+    <li>Your recordings and corrections are left out of the admin page and of any later export.</li>
+    <li>If you join again, they count again.</li>
+  </ul>
 
   <h2>Voice profiles</h2>
   <p>Voice profiles are off unless your server's admin turns them on. Making one is your choice, and the app asks you to agree first.</p>
