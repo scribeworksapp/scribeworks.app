@@ -76,7 +76,7 @@
   <h2>Transcribing on your server</h2>
   <p>This is off unless your server's admin turns it on and offers at least one speech model, and then you turn it on for yourself. By default your phone transcribes.</p>
   <ul>
-    <li>When you turn on Transcribe on your server in the app's Settings, the app sends the audio of every recording to your server to be transcribed, even with Upload audio off. Turn it off and new recordings are transcribed on your phone again.</li>
+    <li>When you turn on Transcribe on your server in the app's Settings, the app sends the audio of every recording to your server to be transcribed, even with Upload audio off. Turning it off changes new recordings only. A recording that was already set to be transcribed on your server still sends its audio there, and the server still transcribes it.</li>
     <li>With a speech model that runs on your server, the audio stays on that server. The server never passes it to a cloud provider, and it doesn't switch to a cloud model if the model you picked is withdrawn.</li>
     <li>Cloud speech models are a second, separate step. Audio goes to a cloud provider only when your admin has allowed cloud speech models and offered a cloud model, and you have agreed to send your audio to that provider. You agree once for each provider, and the app asks before the first recording that uses it. If either of you hasn't agreed, the audio isn't sent to the provider.</li>
     <li>For a cloud model, your server cuts the recording into short phrases and sends each one to the provider as a separate request. A provider may pass the audio on to the company that runs the model, and may keep it. The provider's own terms and privacy policy apply to it, so ask your admin which provider your server uses and read its policy.</li>
@@ -84,7 +84,7 @@
   </ul>
 
   <h2>Summaries, clean-up and other AI features</h2>
-  <p>The server sends transcript text to the language model its admin chose. With a model on the server's own network, the text stays there. A cloud model receives the text, and that provider's terms apply. The server's settings show which is in use. The server doesn't send audio to the language model that writes summaries or does clean-up. Audio leaves your server only for a cloud speech model, as described above.</p>
+  <p>The server sends the language model its admin chose only what each task needs. A summary gets the recording's title, its language and length, the transcript lines with their times and the names of the speakers. If you have tags with a description, it also gets those tags' names and descriptions, and the model picks the ones that fit. Clean-up gets the transcript lines and your vocabulary, which is your words and the server's. Clean-up gets no titles or speaker names. With a model on the server's own network, all of that stays there. A cloud model receives it, and that provider's terms apply. The server's settings show which is in use. The server doesn't send audio to the language model that writes summaries or does clean-up. Audio leaves your server only for a cloud speech model, as described above.</p>
 
   <h2>Help improve transcription</h2>
   <p>Speech models get names and technical words wrong. Help improve transcription lets you fix those words in your own recordings, so your server can learn from the fixes. It is off until you turn it on, and it is one switch for your account. The phone and the web show the same switch. The app and the web both list the five points below before you turn it on.</p>
