@@ -33,7 +33,7 @@
   <nav><a class="wide" href="/#how">How it works</a><a class="wide" href="/#features">Features</a><a class="wide" href="/#privacy">Privacy</a><a class="wide" href="/#self-host">Self-host</a><a href="https://docs.scribeworks.app/">Docs</a><a class="gh" href="https://github.com/scribeworksapp/scribeworks" aria-label="ScribeWorks on GitHub"><svg class="i" aria-hidden="true"><use href="#i-gh"/></svg><span class="wide">GitHub</span></a></nav></div></header>
 <main class="doc">
   <h1>Privacy policy</h1>
-  <p class="meta">Last updated 15 December 2026</p>
+  <p class="meta">Last updated 20 December 2026</p>
   <p>ScribeWorks is open source software. The project doesn't run a service, so it has no accounts and no servers that receive your data. This page covers the ScribeWorks phone app, the ScribeWorks server software, and this website.</p>
 
   <h2>What the ScribeWorks project collects</h2>
@@ -41,9 +41,9 @@
 
   <h2>What the app does with your recordings</h2>
   <ul>
-    <li>The app turns audio into text on your phone. It doesn't send audio to a transcription service.</li>
+    <li>By default the app turns audio into text on your phone, and it doesn't send audio to a transcription service. Your server's admin can offer server transcription, and it is your choice whether to use it. See Transcribing on your server below.</li>
     <li>The app also finds who spoke on your phone. If it can't, your server does that from the audio.</li>
-    <li>The app uploads each recording's transcript and speakers to the ScribeWorks server whose address you typed in. The audio goes too, unless you turn off Upload audio in Settings. It sends them nowhere else.</li>
+    <li>The app uploads each recording's transcript and speakers to the ScribeWorks server whose address you typed in. The audio goes too, unless you turn off Upload audio in Settings. It sends them nowhere else. With server transcription on, the app sends the audio and no transcript, and your server makes the transcript.</li>
     <li>With each transcript, the phone also tells your server how it was made. That means the speech model and its file version, the phone model, the system and app versions, when it finished, how long transcribing took, how often it paused for heat or low battery, and whether vocabulary hints were used. It sends these whether or not you join Help improve transcription, and the What leaves this phone page in the app lists them. They hold none of your words.</li>
     <li>Recordings wait on your phone until they are uploaded. Removing the app removes them from the phone.</li>
   </ul>
@@ -73,8 +73,18 @@
   <h2>Voice recorders</h2>
   <p>The app copies recordings from a Bluetooth voice recorder straight to your phone. Some recorders need a one-time sign-in with the account you made at the recorder's maker. The app uses your email and password for that one call to get the recorder's unlock keys, and never stores or logs the password. The unlock keys stay on your phone. The maker's privacy policy covers that sign-in.</p>
 
+  <h2>Transcribing on your server</h2>
+  <p>This is off unless your server's admin turns it on and offers at least one speech model, and then you turn it on for yourself. By default your phone transcribes.</p>
+  <ul>
+    <li>When you turn on Transcribe on your server in the app's Settings, the app sends the audio of every recording to your server to be transcribed, even with Upload audio off. Turn it off and new recordings are transcribed on your phone again.</li>
+    <li>With a speech model that runs on your server, the audio stays on that server. The server never passes it to a cloud provider, and it doesn't switch to a cloud model if the model you picked is withdrawn.</li>
+    <li>Cloud speech models are a second, separate step. Audio goes to a cloud provider only when your admin has allowed cloud speech models and offered a cloud model, and you have agreed to send your audio to that provider. You agree once for each provider, and the app asks before the first recording that uses it. If either of you hasn't agreed, the audio isn't sent to the provider.</li>
+    <li>For a cloud model, your server cuts the recording into short phrases and sends each one to the provider as a separate request. A provider may pass the audio on to the company that runs the model, and may keep it. The provider's own terms and privacy policy apply to it, so ask your admin which provider your server uses and read its policy.</li>
+    <li>Server transcription shows in the server's usage figures, and admins see everyone's.</li>
+  </ul>
+
   <h2>Summaries, clean-up and other AI features</h2>
-  <p>The server sends transcript text to the language model its admin chose. With a model on the server's own network, the text stays there. A cloud model receives the text, and that provider's terms apply. The server's settings show which is in use. The server never sends audio to a language model.</p>
+  <p>The server sends transcript text to the language model its admin chose. With a model on the server's own network, the text stays there. A cloud model receives the text, and that provider's terms apply. The server's settings show which is in use. The server doesn't send audio to the language model that writes summaries or does clean-up. Audio leaves your server only for a cloud speech model, as described above.</p>
 
   <h2>Help improve transcription</h2>
   <p>Speech models get names and technical words wrong. Help improve transcription lets you fix those words in your own recordings, so your server can learn from the fixes. It is off until you turn it on, and it is one switch for your account. The phone and the web show the same switch. The app and the web both list the five points below before you turn it on.</p>
